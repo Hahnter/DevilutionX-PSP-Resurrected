@@ -4,6 +4,8 @@ on:
   push:
     tags:
       - v1.6.3-psp
+  # Run from the Actions tab to create the tag and publish the release.
+  workflow_dispatch:
 
 permissions:
   actions: read
@@ -40,4 +42,4 @@ jobs:
           --title "DevilutionX PSP v1.6.3"
           --notes-file Packaging/psp/RELEASE-NOTES-v1.6.3.md
           --latest
-          --verify-tag
+          --target "$GITHUB_SHA"
