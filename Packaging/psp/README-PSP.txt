@@ -1,4 +1,4 @@
-DevilutionX PSP v1.6.2
+DevilutionX PSP v1.6.3
 =====================
 
 Extract this ZIP into ms0:/PSP/GAME/DevilutionX/ on your PSP Memory Stick
@@ -44,6 +44,11 @@ No Diablo, Hellfire, or shareware MPQ data is included in this download.
 Graphics offers 640x480 (4:3) and 848x480 (Widescreen) logical resolutions.
 The widescreen mode shows a wider view without stretching a 4:3 frame.
 
-This release uses the reviewed PSP code from diasurgical PR #8724 as of
-commit 3cbb7a6ee, integrated into the fork's upstream-psp branch.
+Sleep mode is supported: briefly flick the power switch to put the PSP to
+sleep, and flick it again to continue where you left off. If you sleep
+while the game is saving, the PSP waits until the save has finished.
+
+This release adds sleep mode support to the reviewed PSP code from
+diasurgical PR #8724 (as of commit 3cbb7a6ee) on the fork's upstream-psp
+branch.
 The older v1.5.1 release was built from the separate psp-enhanced branch.
