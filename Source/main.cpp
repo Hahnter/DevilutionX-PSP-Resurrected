@@ -17,6 +17,9 @@
 #include "platform/vita/network.h"
 #include "platform/vita/random.hpp"
 #endif
+#ifdef PSP
+#include "platform/psp/power.hpp"
+#endif
 #ifdef NXDK
 #include <nxdk/mount.h>
 #endif
@@ -50,6 +53,9 @@ extern "C" int main(int argc, char **argv)
 #ifdef PACKET_ENCRYPTION
 	randombytes_vitarandom_init();
 #endif
+#endif
+#ifdef PSP
+	devilution::psp::InitPowerCallbacks();
 #endif
 #ifdef NXDK
 	nxMountDrive('E', "\\Device\\Harddisk0\\Partition1\\");
