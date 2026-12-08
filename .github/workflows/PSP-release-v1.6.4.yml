@@ -1,0 +1,45 @@
+name: Publish PSP v1.6.4
+
+on:
+  push:
+    tags:
+      - v1.6.4-psp
+  # Run from the Actions tab to create the tag and publish the release.
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout release documentation
+        uses: actions/checkout@v4
+
+      - name: Verify PSP build source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh run view 48042575221 --repo "$GITHUB_REPOSITORY" --json headSha --jq .headSha)" = "fc6eb19ea3767178bfa84b00fe3e043d84b8703c"
+          test "$(gh run view 48042575221 --repo "$GITHUB_REPOSITORY" --json conclusion --jq .conclusion)" = "success"
+
+      - name: Download updated PSP build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 48042575221 --repo "$GITHUB_REPOSITORY" --name devilutionx-psp --dir artifact
+
+      - name: Package and verify PSP download
+        run: python3 Packaging/psp/package_release.py artifact devilutionx-psp-v1.6.4.zip
+
+      - name: Publish latest PSP release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create v1.6.4-psp devilutionx-psp-v1.6.4.zip
+          --repo "$GITHUB_REPOSITORY"
+          --title "DevilutionX PSP v1.6.4"
+          --notes-file Packaging/psp/RELEASE-NOTES-v1.6.4.md
+          --latest
+          --target "$GITHUB_SHA"
