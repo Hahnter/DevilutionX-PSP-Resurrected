@@ -1,4 +1,4 @@
-DevilutionX PSP v1.6.3
+DevilutionX PSP v1.6.4
 =====================
 
 Extract this ZIP into ms0:/PSP/GAME/DevilutionX/ on your PSP Memory Stick
@@ -34,10 +34,10 @@ with WAV audio but powered off the PSP when the audio was changed to MP3.
 This points to a PSP-port MP3 audio compatibility issue. There is no evidence
 that the official DevilutionX download is damaged or unusable elsewhere.
 
-ARK-5 users: set Extra RAM (high memory) to Force Max in the ARK-5
-settings before playing. With extra RAM off, the game runs out of memory
-and crashes on the loading screen after you pick a character. Force 16
-may also be enough. Leave it off for retail games that use cheat plugins.
+ARK-5 users: the game asks ARK-5 for the PSP's extra RAM automatically,
+so leave Use Extra Memory on Default or Auto. If it is set to Off, the
+game runs out of memory and crashes on the loading screen after you pick
+a character.
 
 No Diablo, Hellfire, or shareware MPQ data is included in this download.
 
@@ -48,7 +48,7 @@ Sleep mode is supported: briefly flick the power switch to put the PSP to
 sleep, and flick it again to continue where you left off. If you sleep
 while the game is saving, the PSP waits until the save has finished.
 
-This release adds sleep mode support to the reviewed PSP code from
-diasurgical PR #8724 (as of commit 3cbb7a6ee) on the fork's upstream-psp
-branch.
+This release adds sleep mode support and automatic extra RAM on ARK-5 to
+the reviewed PSP code from diasurgical PR #8724 (as of commit 3cbb7a6ee)
+on the fork's upstream-psp branch.
 The older v1.5.1 release was built from the separate psp-enhanced branch.
